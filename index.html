@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronForge - Olympic Weightlifting Tracker</title>
+    <meta name="description" content="Track your Olympic weightlifting program, diet, and progress.">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="logo">
+                <i class="fa-solid fa-dumbbell"></i> IRONFORGE
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn active" data-target="dashboard-view">DASHBOARD</button>
+                <button class="nav-btn" data-target="track-view">TRACK WORKOUT</button>
+                <button class="nav-btn" data-target="diet-view">DIET</button>
+                <button class="nav-btn" data-target="history-view">HISTORY</button>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <div class="view-header">
+                    <h2>Overview Tracker</h2>
+                </div>
+                <div class="dashboard-stats program-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="stat-workouts">0</div>
+                            <div class="stat-label">Total Workouts</div>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-weight-hanging"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="stat-volume">0 kg</div>
+                            <div class="stat-label">Total Volume</div>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-repeat"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="stat-reps">0</div>
+                            <div class="stat-label">Total Reps</div>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="stat-sets">0</div>
+                            <div class="stat-label">Total Sets</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Track Workout View -->
+            <section id="track-view" class="view hidden">
+                <div class="view-header">
+                    <h2>Active Session</h2>
+                    <span id="current-date" class="date-badge"></span>
+                </div>
+                <div id="active-workout-list" class="workout-grid"></div>
+                <div class="workout-actions" style="display: flex; gap: 15px; margin-top: 25px;">
+                    <button id="add-session-exercise-btn" class="primary-btn"><i class="fa-solid fa-plus"></i> Add Exercise</button>
+                    <button id="finish-workout-btn" class="success-btn" style="margin-top: 0;"><i class="fa-solid fa-flag-checkered"></i> Finish Workout</button>
+                </div>
+            </section>
+
+            <!-- Diet/Nutrition View -->
+            <section id="diet-view" class="view hidden">
+                <div class="view-header">
+                    <h2>Daily Nutrition</h2>
+                    <span id="diet-date" class="date-badge"></span>
+                </div>
+                
+                <div class="dashboard-stats program-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon" style="color: var(--accent-red); box-shadow: 0 0 15px rgba(230, 57, 70, 0.3); background: rgba(230, 57, 70, 0.1);"><i class="fa-solid fa-fire"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="diet-total-cals">0 kcal</div>
+                            <div class="stat-label">Calories Consumed</div>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon" style="color: #48CAE4; box-shadow: 0 0 15px rgba(72, 202, 228, 0.3); background: rgba(72, 202, 228, 0.1);"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="diet-total-water">0 ml</div>
+                            <div class="stat-label">Water Intake</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diet-panels" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; margin-top: 25px;">
+                    <!-- Food Logger -->
+                    <div class="card">
+                        <div class="card-header" style="margin-bottom: 5px;">
+                            <h3 class="card-title" style="color: var(--text-main); font-size: 20px;"><i class="fa-solid fa-utensils"></i> Food Log</h3>
+                        </div>
+                        <form id="food-form" class="set-logger">
+                            <div class="form-row">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="food-name">Meal Item</label>
+                                    <input type="text" id="food-name" class="set-input" placeholder="e.g. Chicken & Rice" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="food-cals">Calories</label>
+                                    <input type="number" id="food-cals" class="set-input" placeholder="e.g. 600" required>
+                                </div>
+                                <button type="submit" class="log-set-btn" style="height: 42px; align-self: flex-end; margin-top: 0;">+ ADD</button>
+                            </div>
+                        </form>
+                        <div id="food-list" style="margin-top: 20px;"></div>
+                    </div>
+
+                    <!-- Water Logger -->
+                    <div class="card">
+                        <div class="card-header" style="margin-bottom: 5px;">
+                            <h3 class="card-title" style="color: #48CAE4; font-size: 20px;"><i class="fa-solid fa-bottle-water"></i> Hydration Tracker</h3>
+                        </div>
+                        <div class="water-actions" style="display: flex; gap: 15px; margin-top: 15px;">
+                            <button class="primary-btn" onclick="addWater(250)" style="flex: 1; justify-content: center; background: #0077B6; border: 1px solid #48CAE4; color: #fff;"><i class="fa-solid fa-glass-water"></i> +250ml</button>
+                            <button class="primary-btn" onclick="addWater(500)" style="flex: 1; justify-content: center; background: #023E8A; border: 1px solid #48CAE4; color: #fff;"><i class="fa-solid fa-bottle-droplet"></i> +500ml</button>
+                        </div>
+                        <div class="water-progress" style="margin-top: 30px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                                <span class="stat-label">Daily Goal: 3000ml</span>
+                                <span class="stat-label" id="water-percent" style="color: #48CAE4; font-weight: bold;">0%</span>
+                            </div>
+                            <div style="width: 100%; height: 25px; background: rgba(255, 255, 255, 0.05); border-radius: 15px; overflow: hidden; border: 1px solid rgba(72, 202, 228, 0.2);">
+                                <div id="water-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #0077B6, #48CAE4); transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History View -->
+            <section id="history-view" class="view hidden">
+                <div class="view-header">
+                    <h2>Workout History</h2>
+                </div>
+                <div id="history-list" class="history-container"></div>
+            </section>
+            
+        </main>
+        
+        <!-- Footer / Equipment Partners -->
+        <footer class="app-footer">
+            <div class="sponsor-logos">
+                <span class="logo-eleiko">ELEIKO</span>
+                <span class="logo-divider"><i class="fa-solid fa-xmark"></i></span>
+                <span class="logo-klokov">KLOKOV</span>
+            </div>
+            <div class="footer-text">Official Tracking Partners</div>
+        </footer>
+    </div>
+
+    <!-- Add Exercise to Session Modal -->
+    <div id="add-exercise-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h3 id="modal-title">Add Exercise to Session</h3>
+            <form id="add-exercise-form">
+                <div class="form-group">
+                    <label for="new-ex-name">Exercise Name</label>
+                    <input type="text" id="new-ex-name" placeholder="e.g. Snatch, Squat" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Add to Session</button>
+                    <button type="button" class="cancel-btn close-modal-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
